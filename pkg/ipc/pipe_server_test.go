@@ -47,7 +47,7 @@ func TestProtoPipeWorker(t *testing.T) {
 		worker := client.worker()
 		t.Cleanup(func() { _ = worker.Close() })
 
-		handler := func(msg *wrapperspb.StringValue) (*wrapperspb.StringValue, error) {
+		handler := func(_ context.Context, msg *wrapperspb.StringValue) (*wrapperspb.StringValue, error) {
 			return &wrapperspb.StringValue{Value: msg.GetValue() + "!"}, nil
 		}
 
@@ -89,7 +89,7 @@ func TestProtoPipeServer(t *testing.T) {
 	t.Run("round-trip", func(t *testing.T) {
 		t.Parallel()
 		sc := newServersClient(t, 4,
-			func(msg *wrapperspb.Int32Value) (*wrapperspb.Int32Value, error) {
+			func(_ context.Context, msg *wrapperspb.Int32Value) (*wrapperspb.Int32Value, error) {
 				return &wrapperspb.Int32Value{Value: msg.GetValue() + 1000}, nil
 			},
 		)

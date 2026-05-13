@@ -61,6 +61,7 @@ func (srv *ProtoPipeServer[Recv, Send]) OnChange(
 	ctx context.Context,
 	workers []*ProtoPipeWorker[Recv, Send],
 ) {
+	// TODO : compare equality, otherwise don't trigger change
 	ctx = srv.logWithFields(ctx)
 	select {
 	case srv.updateC <- workers:

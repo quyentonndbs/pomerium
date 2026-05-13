@@ -2,6 +2,7 @@ package ipc
 
 import (
 	"bufio"
+	"context"
 	"errors"
 	"os"
 	"reflect"
@@ -44,7 +45,7 @@ type ProtoPipeWorker[Recv proto.Message, Send proto.Message] struct {
 }
 
 // ServerHandler runs application logic processing the Recv proto into Send proto
-type ServerHandler[Recv proto.Message, Send proto.Message] = func(Recv) (Send, error)
+type ServerHandler[Recv proto.Message, Send proto.Message] = func(context.Context, Recv) (Send, error)
 
 type ServerOptions struct {
 	ShutdownTimeout time.Duration

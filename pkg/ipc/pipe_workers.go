@@ -105,7 +105,7 @@ func (w *ProtoPipeWorker[Recv, Send]) run(ctx context.Context, handler ServerHan
 			return err
 		}
 		log.Ctx(ctx).Trace().Msg("passing received message to handler")
-		resp, err := handler(msg)
+		resp, err := handler(ctx, msg)
 		if err != nil {
 			return err
 		}
